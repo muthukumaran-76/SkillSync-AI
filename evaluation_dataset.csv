@@ -1,0 +1,7 @@
+id,resume_text,job_description,expected_match
+1,"Python developer skilled in Python Django Flask SQL and REST API development","Looking for a Python developer with Python Django Flask SQL and REST API skills",1
+2,"Machine learning student with Python TensorFlow PyTorch Pandas and NumPy experience","Hiring an AI ML engineer with Python TensorFlow PyTorch and machine learning knowledge",1
+3,"Data analyst experienced in SQL Excel Power BI Tableau and data visualization","Looking for a data analyst with SQL Excel Power BI and Tableau skills",1
+4,"Graphic designer skilled in Photoshop Illustrator Figma Canva and logo design","Hiring a backend developer with Python Django SQL and REST API skills",0
+5,"Video editor experienced in Premiere Pro After Effects animation and video production","Looking for a machine learning engineer with Python TensorFlow and PyTorch skills",0
+6,"Civil engineering student skilled in AutoCAD structural design surveying and construction","Hiring a web developer with JavaScript React HTML CSS and Node.js skills",0

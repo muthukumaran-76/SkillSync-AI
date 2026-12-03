@@ -1,0 +1,28 @@
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local database
+skillsync_history.db
+
+# Environment and secrets
+.env
+.streamlit/secrets.toml
+
+# Model cache
+.cache/
+huggingface_cache/
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+Copy of Annexure 29th Oct 26 MC - Batch 2.xlsx

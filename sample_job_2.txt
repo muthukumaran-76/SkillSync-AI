@@ -1,0 +1,6 @@
+Job Title: AI and ML Engineer
+
+We are looking for a candidate with knowledge of
+Python, AI, ML, DL, NLP and DBMS.
+
+Experience with SQL and TensorFlow is preferred.

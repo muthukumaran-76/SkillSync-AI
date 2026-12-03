@@ -1,0 +1,8 @@
+Job Title: Python Developer
+
+We are looking for a Python Developer with
+strong knowledge of Python, Django, Flask,
+SQL, MySQL, HTML, CSS and JavaScript.
+
+Experience with Git, GitHub and REST API
+development is preferred.

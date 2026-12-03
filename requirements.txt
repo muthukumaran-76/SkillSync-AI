@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+plotly
+scikit-learn
+sentence-transformers
+torch
+transformers
+PyMuPDF
+python-docx
+nltk
+reportlab
