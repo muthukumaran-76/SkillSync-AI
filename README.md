@@ -46,6 +46,49 @@ The weighted scores are combined to produce an overall matching score.
 
 *Note: These weights are experimental and the system's scores should not be interpreted as actual hiring probabilities or guaranteed ATS scores.*
 
+
+## 🏛️ System Architecture
+
+The following architecture illustrates the workflow of SkillSync AI, from resume upload to analysis results and career recommendations.
+
+```mermaid
+flowchart TD
+    A["User"] --> B["Streamlit Web Application"]
+
+    B --> C["Resume Upload (PDF / DOCX)"]
+    B --> D["Job Description Input"]
+
+    C --> E["Resume Parser"]
+    E --> F["Text Preprocessing"]
+
+    D --> G["Job Description Analyzer"]
+    F --> H["Skill Extraction"]
+    G --> I["Required Skills"]
+    H --> J["Resume Skills"]
+
+    F --> K["Combined Matching Engine"]
+    I --> K
+    J --> K
+
+    K --> L["TF-IDF Matching"]
+    K --> M["Semantic Similarity"]
+    K --> N["Skill Matching"]
+
+    L --> O["Combined Match Score"]
+    M --> O
+    N --> O
+
+    O --> P["Analysis Dashboard"]
+    P --> Q["Skill Gap Analysis"]
+    P --> R["Career Recommendations"]
+    P --> S["Learning Recommendations"]
+    P --> T["Resume Improvement"]
+    P --> U["PDF Report Generation"]
+
+    P --> V[("SQLite Analysis History")]
+```
+
+
 ## 🏗️ Project Structure
 
 ```text
