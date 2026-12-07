@@ -1,21 +1,22 @@
 # SkillSync AI – Intelligent Resume Analysis, Job Matching and Career Recommendation System
 
-SkillSync AI is an AI-powered web application designed to analyze resumes, compare them with job descriptions, identify skill gaps, and recommend suitable career opportunities and learning paths.
+SkillSync AI is an AI-powered web application that analyzes resumes, compares them with job descriptions, identifies skill gaps, and recommends suitable career opportunities and learning paths.
 
-The system combines Natural Language Processing (NLP), Machine Learning, and Semantic Similarity techniques to help job seekers understand how well their resumes match their desired roles.
+The system combines Natural Language Processing (NLP), Machine Learning, and Transformer-based semantic similarity techniques to help job seekers understand how well their resumes align with their desired roles.
 
 ## 🚀 Key Features
 
 - **Resume Parsing:** Extracts text from PDF and DOCX resumes.
 - **Skill Extraction:** Identifies technical skills from resume content.
-- **Job Description Analysis:** Extracts required skills from job descriptions.
-- **Resume–Job Matching:** Combines TF-IDF, semantic similarity, and skill matching to calculate a matching score.
+- **Job Description Analysis:** Extracts required skills and job-related information.
+- **Resume–Job Matching:** Combines TF-IDF, semantic similarity, and skill matching to calculate an overall matching score.
 - **Skill Gap Analysis:** Identifies matching and missing skills.
 - **Career Recommendations:** Suggests suitable job roles based on extracted skills.
 - **Learning Recommendations:** Recommends learning topics and resources for missing skills.
-- **Resume Improvement:** Provides suggestions to improve resume content.
+- **ATS Resume Checker:** Evaluates resumes using a rule-based checklist covering important ATS-friendly criteria.
+- **Smart Resume Improvement:** Provides job-specific suggestions, action-verb recommendations, and resume formatting improvements.
 - **Analysis History:** Stores previous analysis results using SQLite.
-- **PDF Report Generation:** Generates downloadable reports containing analysis scores, charts, skill gaps, and learning recommendations.
+- **PDF Report Generation:** Generates downloadable reports containing matching scores, charts, skill gaps, and learning recommendations.
 
 ## 🛠️ Technologies Used
 
@@ -44,50 +45,60 @@ SkillSync AI uses three approaches to evaluate resume relevance:
 
 The weighted scores are combined to produce an overall matching score.
 
-*Note: These weights are experimental and the system's scores should not be interpreted as actual hiring probabilities or guaranteed ATS scores.*
-
+**Note:** These weights are experimental. The matching score is a similarity measure, not a hiring probability or guaranteed ATS score.
 
 ## 🏛️ System Architecture
 
-The following architecture illustrates the workflow of SkillSync AI, from resume upload to analysis results and career recommendations.
+The following diagram illustrates the general workflow of SkillSync AI.
 
 ```mermaid
 flowchart TD
-    A["User"] --> B["Streamlit Web Application"]
-
-    B --> C["Resume Upload (PDF / DOCX)"]
-    B --> D["Job Description Input"]
-
-    C --> E["Resume Parser"]
-    E --> F["Text Preprocessing"]
-
-    D --> G["Job Description Analyzer"]
-    F --> H["Skill Extraction"]
-    G --> I["Required Skills"]
-    H --> J["Resume Skills"]
-
-    F --> K["Combined Matching Engine"]
+    A[Resume Upload: PDF / DOCX] --> B[Resume Text Extraction]
+    C[Job Description Input] --> D[Job Description Analysis]
+    B --> E[Text Processing and Skill Extraction]
+    D --> F[Required Skill Extraction]
+    E --> G[Resume–Job Matching]
+    F --> G
+    G --> H[TF-IDF Similarity]
+    G --> I[Semantic Similarity]
+    G --> J[Skill Coverage]
+    H --> K[Combined Matching Score]
     I --> K
     J --> K
-
-    K --> L["TF-IDF Matching"]
-    K --> M["Semantic Similarity"]
-    K --> N["Skill Matching"]
-
-    L --> O["Combined Match Score"]
-    M --> O
-    N --> O
-
-    O --> P["Analysis Dashboard"]
-    P --> Q["Skill Gap Analysis"]
-    P --> R["Career Recommendations"]
-    P --> S["Learning Recommendations"]
-    P --> T["Resume Improvement"]
-    P --> U["PDF Report Generation"]
-
-    P --> V[("SQLite Analysis History")]
+    K --> L[Skill Gap Analysis]
+    L --> M[Career and Learning Recommendations]
+    B --> N[ATS Resume Checker]
+    B --> O[Smart Resume Improvement]
+    K --> P[Analysis History and PDF Report]
 ```
 
+## 📊 Model Evaluation
+
+SkillSync AI includes an evaluation dataset and scripts to compare three matching approaches.
+
+The latest evaluation uses **30 constructed test cases**, consisting of 15 relevant and 15 unrelated resume–job description pairs.
+
+### Evaluation Results
+
+| Model | Accuracy | Precision | Recall | F1-Score |
+|---|---:|---:|---:|---:|
+| TF-IDF | 63.33% | 100% | 26.67% | 42.11% |
+| Sentence Transformer | 100% | 100% | 100% | 100% |
+| Combined Model | 100% | 100% | 100% | 100% |
+
+The project also includes confusion matrices, threshold analysis, and edge-case testing.
+
+Evaluation files:
+- `evaluation_dataset.csv`
+- `evaluate_models.py`
+- `evaluation_report.md`
+- `evaluation_visualization.py`
+- `model_performance_comparison.html`
+- `confusion_matrices.html`
+- `threshold_analysis_results.csv`
+- `threshold_performance.html`
+
+**Evaluation Limitation:** These results are based on a small, constructed dataset. They are preliminary and do not establish real-world performance. Larger and more diverse real-world datasets are required for reliable validation.
 
 ## 🏗️ Project Structure
 
@@ -95,35 +106,25 @@ flowchart TD
 SkillSync-AI/
 │
 ├── app.py
-├── combined_matcher.py
-├── job_analyzer.py
+├── ats_checker.py
 ├── resume_parser.py
-├── skill_extractor.py
 ├── resume_improver.py
-├── recommendation_engine.py
-├── history_manager.py
-│
+├── job_analyzer.py
+├── skill_extractor.py
+├── combined_matcher.py
 ├── semantic_matcher.py
 ├── tfidf_matcher.py
-├── text_preprocessor.py
-├── nlp_basics.py
-├── nlp_advanced.py
-├── similarity_basics.py
-├── tfidf_basics.py
+├── recommendation_engine.py
+├── history_manager.py
 │
 ├── evaluation_dataset.csv
 ├── evaluate_models.py
 ├── evaluation_visualization.py
-├── edge_case_testing.py
 ├── evaluation_report.md
 ├── model_performance_comparison.html
-│
-├── sample_resume.pdf
-├── sample_resume.docx
-├── sample_resume_2.docx
-├── sample_resume_unrelated.docx
-├── sample_job.txt
-├── sample_job_2.txt
+├── confusion_matrices.html
+├── threshold_analysis_results.csv
+├── threshold_performance.html
 │
 ├── requirements.txt
 ├── .gitignore
@@ -172,25 +173,14 @@ streamlit run app.py
 
 The application will open in your web browser.
 
-## 📊 Model Evaluation
-
-The project includes an evaluation dataset and scripts to compare different matching approaches.
-
-The initial evaluation was conducted using six constructed test cases, including relevant and unrelated resume–job description pairs.
-
-The preliminary results are documented in `evaluation_report.md`.
-
-*Note: The initial evaluation is small and does not establish real-world performance. Further testing with larger and more diverse datasets is required.*
-
 ## 🔮 Future Enhancements
 
-- Advanced ATS compatibility checking.
-- Job-specific resume improvement.
-- Grammar and writing suggestions.
-- Action-verb recommendations.
-- Improved skill extraction.
-- Larger real-world evaluation datasets.
-- Multiple candidate profiles.
+- Advanced AI-powered grammar and writing improvements.
+- Automated resume rewriting with user approval.
+- More comprehensive ATS compatibility analysis.
+- Improved skill extraction using advanced NLP techniques.
+- Evaluation using larger real-world datasets.
+- Support for multiple candidate profiles.
 - AI-powered mock interview preparation.
 
 ## 👨‍💻 Author
