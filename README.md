@@ -4,6 +4,11 @@ SkillSync AI is an AI-powered web application that analyzes resumes, compares th
 
 The system combines Natural Language Processing (NLP), Machine Learning, and Transformer-based semantic similarity techniques to help job seekers understand how well their resumes align with their desired roles.
 
+
+## 📸 Application Preview
+
+![SkillSync AI Dashboard](screenshots/dashboard.png)
+
 ## 🚀 Key Features
 
 - **Resume Parsing:** Extracts text from PDF and DOCX resumes.
