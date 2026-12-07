@@ -7,7 +7,7 @@ The system combines Natural Language Processing (NLP), Machine Learning, and Tra
 
 ## 📸 Application Preview
 
-![SkillSync AI Dashboard](screenshots/dashboard.png)
+![SkillSync AI Dashboard](dashboard.png)
 
 ## 🚀 Key Features
 
