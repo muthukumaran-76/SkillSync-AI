@@ -9,6 +9,7 @@ import io
 from datetime import datetime
 
 from resume_parser import extract_resume_text
+from ats_checker import analyze_ats_resume
 from skill_extractor import extract_skills
 from job_analyzer import analyze_job_description
 from combined_matcher import analyze_resume
@@ -510,6 +511,222 @@ hr {
     padding-top: 30px;
 }
 
+
+/* Premium UI refinements */
+html, body, [class*="css"] {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+                 BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.stApp { background-attachment: fixed; }
+.block-container {
+    padding-left: clamp(1.2rem, 3vw, 3rem);
+    padding-right: clamp(1.2rem, 3vw, 3rem);
+}
+[data-testid="stSidebar"] > div:first-child { padding-top: 1rem; }
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    transition: background 180ms ease, border-color 180ms ease,
+                transform 180ms ease, box-shadow 180ms ease;
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(105deg, rgba(124,58,237,0.34),
+                                rgba(34,211,238,0.12)) !important;
+    border: 1px solid rgba(192,132,252,0.62) !important;
+    box-shadow: inset 3px 0 0 #A78BFA, 0 5px 18px rgba(0,0,0,0.16);
+}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    transform: translateX(2px);
+}
+.main-title { line-height: 1.18; margin-bottom: 0.45rem; }
+.subtitle { max-width: 850px; }
+.home-card, .hero-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.20);
+    transition: transform 200ms ease, border-color 200ms ease,
+                box-shadow 200ms ease;
+}
+.home-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(192,132,252,0.78);
+    box-shadow: 0 16px 36px rgba(0,0,0,0.30),
+                0 0 22px rgba(139,92,246,0.10);
+}
+.home-card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(167,139,250,0.13);
+    border: 1px solid rgba(167,139,250,0.20);
+}
+.hero-card { box-shadow: 0 16px 42px rgba(0,0,0,0.24); }
+.hero-heading { line-height: 1.25; max-width: 850px; }
+div[data-testid="stMetric"] {
+    min-height: 118px;
+    transition: transform 180ms ease, border-color 180ms ease;
+}
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    border-color: rgba(192,132,252,0.72);
+}
+div[data-testid="stMetricLabel"] p {
+    color: #C5B5E0 !important;
+    font-weight: 600;
+}
+.stTextArea textarea, .stTextInput input,
+[data-testid="stNumberInput"] input {
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.stTextArea textarea:focus, .stTextInput input:focus,
+[data-testid="stNumberInput"] input:focus {
+    border-color: #A78BFA !important;
+    box-shadow: 0 0 0 2px rgba(167,139,250,0.18) !important;
+}
+[data-testid="stSelectbox"] > div > div,
+[data-testid="stMultiSelect"] > div > div {
+    background: #171027;
+    border-color: #493064;
+    border-radius: 11px;
+}
+.stButton > button, .stDownloadButton > button {
+    min-height: 2.8rem;
+    box-shadow: 0 6px 18px rgba(124,58,237,0.16);
+}
+.stButton > button:focus, .stDownloadButton > button:focus {
+    outline: 2px solid #C084FC;
+    outline-offset: 2px;
+}
+.stDownloadButton > button {
+    background: linear-gradient(100deg, #433078, #24516A);
+    color: #FFFFFF !important;
+    border: 1px solid rgba(192,132,252,0.35);
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 180ms ease;
+}
+.stDownloadButton > button:hover {
+    border-color: #C084FC;
+    box-shadow: 0 0 20px rgba(34,211,238,0.18);
+    transform: translateY(-1px);
+}
+[data-testid="stFileUploader"] section { border-radius: 11px; }
+[data-testid="stFileUploader"] button { border-radius: 9px; }
+[data-testid="stExpander"] {
+    box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+    overflow: hidden;
+}
+[data-testid="stExpander"] summary { font-weight: 650; }
+[data-testid="stAlert"] {
+    border-radius: 12px;
+    border: 1px solid rgba(167,139,250,0.22);
+}
+[data-testid="stDataFrame"], [data-testid="stTable"] {
+    border: 1px solid #493064;
+    border-radius: 12px;
+    overflow: hidden;
+}
+[data-testid="stPlotlyChart"] {
+    background: rgba(23,16,39,0.48);
+    border: 1px solid rgba(73,48,100,0.72);
+    border-radius: 15px;
+    padding: 8px;
+}
+[data-testid="stProgressBar"] {
+    background: rgba(73,48,100,0.55);
+    border-radius: 999px;
+    overflow: hidden;
+}
+a { color: #C4B5FD !important; }
+a:hover { color: #67E8F9 !important; }
+@media (max-width: 768px) {
+    .block-container { padding-top: 1.25rem; padding-bottom: 2rem; }
+    .main-title {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+        letter-spacing: -0.6px;
+    }
+    .hero-card { padding: 22px; border-radius: 16px; }
+    .hero-heading { font-size: 23px; }
+    div[data-testid="stMetric"] { padding: 14px; min-height: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* Final consistency fixes: sidebar, expanders and metric contrast */
+[data-testid="stSidebar"] [role="radiogroup"] {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 9px !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] > label {
+    width: 100% !important;
+    min-width: 100% !important;
+    min-height: 52px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    margin: 0 !important;
+    padding: 10px 13px !important;
+    white-space: normal !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] > label > div:last-child {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] > label p,
+[data-testid="stSidebar"] [role="radiogroup"] > label span {
+    color: #EDE5FF !important;
+    line-height: 1.3 !important;
+}
+[data-testid="stSidebar"] [role="radiogroup"] > label:has(input:checked) {
+    min-height: 52px !important;
+}
+
+/* Keep expander headers dark and readable in every page */
+[data-testid="stExpander"] details > summary,
+[data-testid="stExpander"] details > summary:hover {
+    background: linear-gradient(100deg, #24143D, #1B1230) !important;
+    color: #F5F0FF !important;
+    border-radius: 11px !important;
+}
+[data-testid="stExpander"] details > summary *,
+[data-testid="stExpander"] details > summary p,
+[data-testid="stExpander"] details > summary span,
+[data-testid="stExpander"] details > summary svg {
+    color: #F5F0FF !important;
+    fill: #F5F0FF !important;
+}
+[data-testid="stExpander"] details[open] > summary {
+    border-bottom: 1px solid #493064 !important;
+    border-radius: 11px 11px 0 0 !important;
+}
+
+/* Increase metric label contrast on all dashboards and result pages */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] *,
+[data-testid="stMetricLabel"] p,
+[data-testid="stMetricLabel"] label {
+    color: #D8C9F2 !important;
+    opacity: 1 !important;
+}
+[data-testid="stMetricValue"],
+[data-testid="stMetricValue"] * {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -544,6 +761,7 @@ with st.sidebar:
         [
             "Dashboard",
             "Resume Analysis",
+            "ATS Resume Checker",
             "Skill Recommendations",
             "Resume Improvement",
             "Analysis History",
@@ -819,6 +1037,7 @@ elif selected_page == "Resume Analysis":
                             st.session_state["last_analysis"] = {
                                 "resume_name": saved_resume_name,
                                 "resume_text": resume_text,
+                                "job_description": job_description,
                                 "resume_skills": resume_skills,
                                 "required_skills": required_skills,
                                 "matching_skills": matching_skills,
@@ -1172,6 +1391,171 @@ elif selected_page == "Resume Analysis":
 
 
 # ==========================================
+# ATS RESUME CHECKER PAGE
+# ==========================================
+
+elif selected_page == "ATS Resume Checker":
+
+    st.markdown(
+        '<div class="main-title">📋 ATS Resume '
+        '<span class="gradient-text">Checker</span></div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="subtitle">Review basic resume structure, contact details '
+        'and keyword overlap with a target job description.</div>',
+        unsafe_allow_html=True
+    )
+
+    st.divider()
+
+    st.info(
+        "You can upload a resume here or reuse the resume already saved in "
+        "Resume Analysis. This is a transparent, rule-based checklist, "
+        "not a real employer ATS simulation."
+    )
+
+    ats_uploaded_file = st.file_uploader(
+        "Upload a resume (PDF or DOCX)",
+        type=["pdf", "docx"],
+        key="ats_resume_uploader"
+    )
+
+    ats_job_description = st.text_area(
+        "Paste the target job description (optional)",
+        value=st.session_state.get("saved_job_description", ""),
+        height=180,
+        placeholder="Paste the job description to check basic keyword overlap...",
+        key="ats_job_description_input"
+    )
+
+    if st.button("🔍 Check Resume", use_container_width=True):
+
+        if ats_uploaded_file is not None:
+            ats_resume_bytes = ats_uploaded_file.getvalue()
+            ats_resume_name = ats_uploaded_file.name
+        else:
+            ats_resume_bytes = st.session_state.get("saved_resume_bytes")
+            ats_resume_name = st.session_state.get("saved_resume_name")
+
+        if not ats_resume_bytes or not ats_resume_name:
+            st.warning(
+                "Please upload a resume here or upload one first in Resume Analysis."
+            )
+        else:
+            ats_temp_path = None
+
+            try:
+                with st.spinner("Checking your resume..."):
+                    with tempfile.NamedTemporaryFile(
+                        delete=False,
+                        suffix=os.path.splitext(ats_resume_name)[1]
+                    ) as ats_temp_file:
+                        ats_temp_file.write(ats_resume_bytes)
+                        ats_temp_path = ats_temp_file.name
+
+                    ats_resume_text = extract_resume_text(ats_temp_path)
+
+                    if not ats_resume_text:
+                        st.error(
+                            "Unable to extract readable text from this resume. "
+                            "Please check the file or try another PDF/DOCX."
+                        )
+                    else:
+                        ats_result = analyze_ats_resume(
+                            ats_resume_text,
+                            ats_job_description
+                        )
+                        st.session_state["last_ats_result"] = ats_result
+                        st.session_state["last_ats_resume_name"] = ats_resume_name
+
+            except Exception as ats_error:
+                st.error(f"Could not check this resume: {ats_error}")
+            finally:
+                if ats_temp_path and os.path.exists(ats_temp_path):
+                    os.remove(ats_temp_path)
+
+    if st.session_state.get("last_ats_result"):
+        ats_result = st.session_state["last_ats_result"]
+
+        st.divider()
+        st.subheader(
+            f"Results for {st.session_state.get('last_ats_resume_name', 'your resume')}"
+        )
+
+        score_col, passed_col = st.columns(2)
+        score_col.metric(
+            "ATS Checklist Score",
+            f"{ats_result['checklist_score']:.2f}%"
+        )
+        passed_col.metric(
+            "Checks Passed",
+            f"{ats_result['checks_passed']} / {ats_result['checks_total']}"
+        )
+        st.progress(ats_result["checklist_score"] / 100)
+
+        st.caption(
+            "This percentage represents only the checks listed below. "
+            "It is not an ATS acceptance score or a hiring probability."
+        )
+
+        for section_title, section_key in [
+            ("Contact Details", "contact_checks"),
+            ("Resume Sections", "section_checks"),
+            ("Readability and Formatting Clues", "readability_checks")
+        ]:
+            st.markdown(f"**{section_title}**")
+            for check in ats_result[section_key]:
+                if check["passed"]:
+                    st.success(f"✓ {check['item']} — {check['detail']}")
+                else:
+                    st.warning(f"Review: {check['item']} — {check['detail']}")
+
+        keyword_result = ats_result["keyword_analysis"]
+        st.subheader("🔑 Job Description Keyword Check")
+
+        if not keyword_result["available"]:
+            st.info(keyword_result["message"])
+        elif not keyword_result["required_keywords"]:
+            st.info(
+                "No terms from the checker's current keyword dictionary "
+                "were detected in the job description."
+            )
+        else:
+            st.metric("Keyword Overlap", f"{keyword_result['coverage']:.2f}%")
+            matched_terms = keyword_result["matched_keywords"]
+            missing_terms = keyword_result["missing_keywords"]
+
+            keyword_col1, keyword_col2 = st.columns(2)
+            with keyword_col1:
+                st.markdown("**Detected in both**")
+                if matched_terms:
+                    st.success(", ".join(matched_terms))
+                else:
+                    st.info("No matching dictionary terms detected.")
+            with keyword_col2:
+                st.markdown("**Not detected in resume text**")
+                if missing_terms:
+                    st.warning(", ".join(missing_terms))
+                else:
+                    st.success("All detected job-description terms also appear in the resume text.")
+
+        st.subheader("💡 Suggestions")
+        if ats_result["suggestions"]:
+            for suggestion in ats_result["suggestions"]:
+                st.write(f"• {suggestion}")
+        else:
+            st.success("No suggestions were generated by the current checklist.")
+
+        st.warning(ats_result["disclaimer"])
+        st.caption(
+            "Keyword results are limited to a small built-in dictionary. "
+            "Only include terms that accurately describe your real skills and experience."
+        )
+
+
+# ==========================================
 # SKILL RECOMMENDATIONS PAGE
 # ==========================================
 
@@ -1268,7 +1652,10 @@ elif selected_page == "Skill Recommendations":
         "Explore job roles that align with the technical skills found in your resume."
     )
 
-    resume_skills_for_roles = last_analysis.get("resume_skills", [])
+    resume_skills_for_roles = (
+        last_analysis.get("resume_skills", [])
+        if "last_analysis" in st.session_state else []
+    )
 
     if not resume_skills_for_roles:
 
@@ -1349,11 +1736,29 @@ elif selected_page == "Resume Improvement":
     else:
 
         last_analysis = st.session_state["last_analysis"]
-        suggestions = generate_resume_suggestions(last_analysis["resume_text"])
+        improvement_job_description = last_analysis.get(
+            "job_description",
+            st.session_state.get("saved_job_description", "")
+        )
+        suggestions = generate_resume_suggestions(
+            last_analysis["resume_text"],
+            improvement_job_description
+        )
 
         st.caption(
             f"Resume being reviewed: {last_analysis['resume_name']}"
         )
+
+        if improvement_job_description.strip():
+            st.caption(
+                "Job-specific suggestions are based on the job description "
+                "used in your latest Resume Analysis."
+            )
+        else:
+            st.info(
+                "For job-specific suggestions, add a target job description "
+                "in Resume Analysis and run the analysis again."
+            )
 
         if suggestions and isinstance(suggestions[0], dict):
 

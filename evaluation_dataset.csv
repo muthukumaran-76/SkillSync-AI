@@ -5,3 +5,27 @@ id,resume_text,job_description,expected_match
 4,"Graphic designer skilled in Photoshop Illustrator Figma Canva and logo design","Hiring a backend developer with Python Django SQL and REST API skills",0
 5,"Video editor experienced in Premiere Pro After Effects animation and video production","Looking for a machine learning engineer with Python TensorFlow and PyTorch skills",0
 6,"Civil engineering student skilled in AutoCAD structural design surveying and construction","Hiring a web developer with JavaScript React HTML CSS and Node.js skills",0
+7,"Java developer with Spring Boot SQL REST API development and Git experience","Backend engineer required with Java SQL REST API Docker and Git skills",1
+8,"Frontend developer skilled in JavaScript HTML CSS and React","React developer needed with JavaScript HTML CSS TypeScript and Git",1
+9,"Cloud computing student with AWS Linux Docker and GitHub knowledge","Cloud engineer with AWS Docker Kubernetes Linux and Jenkins experience",1
+10,"Database developer experienced in SQL MySQL PostgreSQL and Python","Database engineer required with SQL PostgreSQL MongoDB and Python",1
+11,"AI student with Python Machine Learning Pandas and NumPy project experience","Junior machine learning role requiring Python Pandas Scikit-learn and NumPy",1
+12,"Business intelligence analyst using Excel Power BI SQL and Tableau dashboards","BI analyst needed to build dashboards using Power BI Excel SQL and Tableau",1
+13,"Mobile and web developer with JavaScript React HTML CSS and REST API knowledge","Web application developer seeking React JavaScript CSS and REST API skills",1
+14,"Python programmer with Flask SQL and Git experience from academic projects","Entry-level Python developer Flask and SQL are required Git is preferred",1
+15,"Data science learner with Python Pandas Matplotlib and Excel","Data analyst role involving Python Pandas SQL and data visualisation",1
+16,"DevOps trainee familiar with Linux Docker Git GitHub and Jenkins","Junior DevOps engineer required with Linux Docker Kubernetes and Git",1
+17,"Software developer with C++ Java and problem-solving experience","Graduate programmer role requiring Java or C++ and software development fundamentals",1
+18,"Machine learning project experience using Python and Scikit-learn beginner knowledge of SQL","AI developer role requiring Python Scikit-learn TensorFlow and SQL",1
+19,"Fashion designer experienced in garment sketching textile selection styling and trend research","Database administrator required with SQL MySQL PostgreSQL and Oracle",0
+20,"Chef experienced in menu planning food preparation kitchen operations and baking","Python backend developer needed with Django Flask SQL and REST API",0
+21,"Mechanical engineering graduate with AutoCAD machine design thermodynamics and manufacturing knowledge","Frontend engineer required with JavaScript React HTML and CSS",0
+22,"Photographer skilled in portrait photography lighting photo editing and studio management","Machine learning engineer required with Python TensorFlow PyTorch and Pandas",0
+23,"Marketing graduate experienced in campaign planning content writing SEO and customer research","Cloud engineer required with AWS Azure Docker and Kubernetes",0
+24,"Nursing student with clinical practice patient care medical terminology and first aid knowledge","Data analyst required with SQL Excel Power BI and Tableau",0
+25,"Accountant experienced in bookkeeping auditing taxation payroll and financial reporting","React web developer needed with JavaScript HTML CSS and Node.js",0
+26,"Primary school teacher experienced in lesson planning classroom management and student assessment","DevOps engineer required with Linux Docker Kubernetes Jenkins and Git",0
+27,"Interior designer skilled in space planning furniture layouts colour theory and material selection","AI research assistant needed with Python Deep Learning Computer Vision and PyTorch",0
+28,"Event coordinator experienced in venue booking vendor management budgeting and guest relations","Java software developer required with Java Spring Boot SQL and REST API",0
+29,"Legal assistant experienced in document preparation case research contract review and filing","Data scientist required with Python Pandas NumPy Scikit-learn and Machine Learning",0
+30,"Automotive technician experienced in vehicle inspection engine maintenance diagnostics and repair","Database developer required with SQL MySQL MongoDB and PostgreSQL",0

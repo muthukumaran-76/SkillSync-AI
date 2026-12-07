@@ -1,0 +1,13 @@
+Model,Threshold,Accuracy,Precision,Recall,F1 Score
+TF-IDF,40,80.0,100.0,60.0,75.0
+TF-IDF,50,63.33,100.0,26.67,42.11
+TF-IDF,60,56.67,100.0,13.33,23.53
+TF-IDF,70,50.0,0.0,0.0,0.0
+Sentence Transformers,40,100.0,100.0,100.0,100.0
+Sentence Transformers,50,100.0,100.0,100.0,100.0
+Sentence Transformers,60,96.67,100.0,93.33,96.55
+Sentence Transformers,70,80.0,100.0,60.0,75.0
+Combined Model,40,100.0,100.0,100.0,100.0
+Combined Model,50,100.0,100.0,100.0,100.0
+Combined Model,60,93.33,100.0,86.67,92.86
+Combined Model,70,73.33,100.0,46.67,63.64
